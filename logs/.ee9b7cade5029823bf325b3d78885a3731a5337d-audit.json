@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "c:\\Users\\emreg\\Desktop\\kurs-takip-pro\\logs\\.ee9b7cade5029823bf325b3d78885a3731a5337d-audit.json",
+    "files": [
+        {
+            "date": 1773139324720,
+            "name": "c:\\Users\\emreg\\Desktop\\kurs-takip-pro\\logs\\mcp-puppeteer-2026-03-10.log",
+            "hash": "23049ca1e4c0875269ae3a2bd1fc566120d8d879ee2270b86dd616852ccbeedf"
+        }
+    ],
+    "hashType": "sha256"
+}

@@ -1,0 +1,49 @@
+{"level":"info","message":"Starting MCP server","service":"mcp-puppeteer","timestamp":"2026-03-10 13:42:04.788"}
+{"level":"info","message":"MCP server started successfully","service":"mcp-puppeteer","timestamp":"2026-03-10 13:42:04.789"}
+{"level":"info","message":"Starting MCP server","service":"mcp-puppeteer","timestamp":"2026-03-10 13:42:07.024"}
+{"level":"info","message":"MCP server started successfully","service":"mcp-puppeteer","timestamp":"2026-03-10 13:42:07.026"}
+{"level":"info","message":"Starting MCP server","service":"mcp-puppeteer","timestamp":"2026-03-10 13:42:07.050"}
+{"level":"info","message":"MCP server started successfully","service":"mcp-puppeteer","timestamp":"2026-03-10 13:42:07.052"}
+{"level":"info","message":"Starting MCP server","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:22.195"}
+{"level":"info","message":"MCP server started successfully","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:22.196"}
+{"arguments":{"url":"http://localhost:3000/login"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:22.201","tool":"puppeteer_navigate"}
+{"0":"n","1":"p","2":"x","level":"info","message":"Launching browser with config:","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:22.202"}
+{"level":"info","message":"Browser launched successfully","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:22.550"}
+{"level":"info","message":"Navigating to URL","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:22.550","url":"http://localhost:3000/login"}
+{"level":"info","message":"Navigation successful","service":"mcp-puppeteer","status":200,"timestamp":"2026-03-10 13:59:23.525","url":"http://localhost:3000/login"}
+{"arguments":{"selector":"#email","value":"admin@gmail.com"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:27.540","tool":"puppeteer_fill"}
+{"arguments":{"selector":"#password","value":"123456"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:30.749","tool":"puppeteer_fill"}
+{"arguments":{"selector":"button[type=submit]"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:34.272","tool":"puppeteer_click"}
+{"arguments":{"script":"window.location.href"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:40.572","tool":"puppeteer_evaluate"}
+{"level":"debug","message":"Executing script in browser","scriptLength":20,"service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:40.572"}
+{"hasResult":false,"level":"debug","logCount":0,"message":"Script execution result","resultType":"undefined","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:40.573"}
+{"arguments":{"height":800,"name":"after_login","width":1280},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 13:59:43.838","tool":"puppeteer_screenshot"}
+{"arguments":{"url":"http://localhost:3000/login"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:00:13.402","tool":"puppeteer_navigate"}
+{"level":"info","message":"Navigating to URL","service":"mcp-puppeteer","timestamp":"2026-03-10 14:00:13.402","url":"http://localhost:3000/login"}
+{"level":"info","message":"Navigation successful","service":"mcp-puppeteer","status":200,"timestamp":"2026-03-10 14:00:14.076","url":"http://localhost:3000/login"}
+{"arguments":{"selector":"#email","value":"admin@gmail.com"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:00:19.055","tool":"puppeteer_fill"}
+{"arguments":{"selector":"#password","value":"123456"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:00:22.640","tool":"puppeteer_fill"}
+{"arguments":{"selector":"button[type=submit]"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:00:25.982","tool":"puppeteer_click"}
+{"arguments":{"height":800,"name":"after_login_2","width":1280},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:00:30.186","tool":"puppeteer_screenshot"}
+{"arguments":{"url":"http://localhost:3000/courses"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:06:20.907","tool":"puppeteer_navigate"}
+{"level":"info","message":"Navigating to URL","service":"mcp-puppeteer","timestamp":"2026-03-10 14:06:20.907","url":"http://localhost:3000/courses"}
+{"level":"info","message":"Navigation successful","service":"mcp-puppeteer","status":200,"timestamp":"2026-03-10 14:06:22.999","url":"http://localhost:3000/courses"}
+{"arguments":{"height":800,"name":"courses_page","width":1280},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:06:30.022","tool":"puppeteer_screenshot"}
+{"arguments":{"url":"http://localhost:3000/courses/new"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:06:37.949","tool":"puppeteer_navigate"}
+{"level":"info","message":"Navigating to URL","service":"mcp-puppeteer","timestamp":"2026-03-10 14:06:37.949","url":"http://localhost:3000/courses/new"}
+{"level":"info","message":"Navigation successful","service":"mcp-puppeteer","status":200,"timestamp":"2026-03-10 14:06:39.226","url":"http://localhost:3000/courses/new"}
+{"arguments":{"selector":"input[placeholder=\"ör: Matematik Kursu\"]","value":"Matematik Kursu"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:06:44.920","tool":"puppeteer_fill"}
+{"arguments":{"selector":"input[type=date]:first-of-type","value":"2026-03-10"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:06:48.480","tool":"puppeteer_fill"}
+{"arguments":{"script":"\ndocument.querySelectorAll('input[type=date]')[1].value = '2026-06-30';\ndocument.querySelectorAll('input[type=date]')[1].dispatchEvent(new Event('input', {bubbles:true}));\n"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:06:53.731","tool":"puppeteer_evaluate"}
+{"level":"debug","message":"Executing script in browser","scriptLength":172,"service":"mcp-puppeteer","timestamp":"2026-03-10 14:06:53.732"}
+{"hasResult":false,"level":"debug","logCount":0,"message":"Script execution result","resultType":"undefined","service":"mcp-puppeteer","timestamp":"2026-03-10 14:06:53.733"}
+{"arguments":{"selector":"input[placeholder=\"09:00-10:00\"]","value":"10:00-11:00"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:06:57.138","tool":"puppeteer_fill"}
+{"arguments":{"selector":"button[type=submit]"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:07:01.554","tool":"puppeteer_click"}
+{"arguments":{"height":800,"name":"course_created","width":1280},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:07:04.409","tool":"puppeteer_screenshot"}
+{"arguments":{"script":"\nconst inputs = document.querySelectorAll('input[type=date]');\nconst nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;\nnativeInputValueSetter.call(inputs[1], '2026-06-30');\ninputs[1].dispatchEvent(new Event('input', {bubbles:true}));\ninputs[1].dispatchEvent(new Event('change', {bubbles:true}));\ninputs[1].value;\n"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:07:10.233","tool":"puppeteer_evaluate"}
+{"level":"debug","message":"Executing script in browser","scriptLength":369,"service":"mcp-puppeteer","timestamp":"2026-03-10 14:07:10.234"}
+{"hasResult":false,"level":"debug","logCount":0,"message":"Script execution result","resultType":"undefined","service":"mcp-puppeteer","timestamp":"2026-03-10 14:07:10.239"}
+{"arguments":{"selector":"input[type=date]:last-of-type"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:07:13.307","tool":"puppeteer_click"}
+{"arguments":{"selector":"input[type=date]:last-of-type","value":"2026-06-30"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:07:17.508","tool":"puppeteer_fill"}
+{"arguments":{"selector":"button[type=submit]"},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:07:20.330","tool":"puppeteer_click"}
+{"arguments":{"height":800,"name":"course_detail","width":1280},"level":"debug","message":"Tool call received","service":"mcp-puppeteer","timestamp":"2026-03-10 14:07:25.286","tool":"puppeteer_screenshot"}

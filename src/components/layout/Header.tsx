@@ -6,12 +6,16 @@ interface HeaderProps {
 
 export default function Header({ title, subtitle, children }: HeaderProps) {
   return (
-    <header className="flex items-center justify-between px-6 py-4 bg-white border-b border-slate-200">
-      <div>
-        <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
-        {subtitle && <p className="text-sm text-slate-500 mt-0.5">{subtitle}</p>}
+    <div className="border-b bg-background">
+      <div className="flex items-center justify-between h-14 px-6">
+        <div className="min-w-0">
+          <h1 className="text-base font-semibold text-foreground truncate">{title}</h1>
+          {subtitle && <p className="text-xs text-muted-foreground truncate">{subtitle}</p>}
+        </div>
+        {children && (
+          <div className="flex items-center gap-2 shrink-0 ml-4">{children}</div>
+        )}
       </div>
-      {children && <div className="flex items-center gap-3">{children}</div>}
-    </header>
+    </div>
   )
 }

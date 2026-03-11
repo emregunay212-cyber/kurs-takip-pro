@@ -60,9 +60,13 @@ create table public.weeks (
   date             date not null,
   is_makeup        boolean not null default false,
   original_week_id uuid references public.weeks(id),
-  notes            text,
-  unique (course_id, week_number)
+  notes            text
 );
+-- Telafi dersleri (is_makeup=true) aynı week_number'a sahip olabilir;
+-- sadece normal dersler için benzersizlik zorunlu.
+create unique index weeks_course_week_unique
+  on public.weeks (course_id, week_number)
+  where is_makeup = false;
 
 -- ---- ATTENDANCE --------------------------------------------
 create table public.attendance (
@@ -108,13 +112,22 @@ returns text language sql security definer stable as $$
   select role from public.users where id = auth.uid()
 $$;
 
--- ---- users: herkes kendi profilini görebilir/güncelleyebilir
+-- ---- users: herkes kendi profilini görebilir, admin hepsini yönetir
 create policy "users: kendi profil okuma"
   on public.users for select
   using (id = auth.uid() or public.current_user_role() = 'admin');
 
-create policy "users: admin tüm profilleri yönetir"
-  on public.users for all
+-- Sadece INSERT/UPDATE/DELETE — SELECT zaten üstteki policy ile karşılanıyor.
+create policy "users: admin yönetimi"
+  on public.users for insert
+  with check (public.current_user_role() = 'admin');
+
+create policy "users: admin güncelleme"
+  on public.users for update
+  using (public.current_user_role() = 'admin');
+
+create policy "users: admin silme"
+  on public.users for delete
   using (public.current_user_role() = 'admin');
 
 -- ---- courses: öğretmen kendi kursunu, admin hepsini görür
@@ -188,7 +201,12 @@ begin
     new.id,
     new.email,
     coalesce(new.raw_user_meta_data->>'full_name', split_part(new.email, '@', 1)),
-    coalesce(new.raw_user_meta_data->>'role', 'teacher')
+    -- Geçerli rol değeri yoksa varsayılan 'teacher'; geçersiz değer CHECK constraint'i tetikler.
+    case
+      when new.raw_user_meta_data->>'role' in ('teacher', 'admin', 'accounting')
+        then new.raw_user_meta_data->>'role'
+      else 'teacher'
+    end
   );
   return new;
 end;

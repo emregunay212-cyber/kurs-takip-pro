@@ -9,6 +9,9 @@ const ROLE_ROUTES: Record<string, string[]> = {
   accounting: ['/accounting', '/reports'],
 }
 
+// Routes that require role-based access check
+const PROTECTED_PREFIXES = ['/admin', '/accounting', '/attendance', '/courses', '/students', '/reports']
+
 export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
 
@@ -51,6 +54,25 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone()
     url.pathname = '/'
     return NextResponse.redirect(url)
+  }
+
+  // Rol bazlı route koruması
+  if (user && PROTECTED_PREFIXES.some(p => pathname.startsWith(p))) {
+    const { data: profile } = await supabase
+      .from('users')
+      .select('role')
+      .eq('id', user.id)
+      .single()
+
+    const role = (profile?.role ?? 'teacher') as string
+    const allowedPaths = ROLE_ROUTES[role] ?? []
+    const isAllowed = allowedPaths.some(p => pathname.startsWith(p))
+
+    if (!isAllowed) {
+      const url = request.nextUrl.clone()
+      url.pathname = '/'
+      return NextResponse.redirect(url)
+    }
   }
 
   return supabaseResponse
